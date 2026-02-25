@@ -4,6 +4,7 @@ import React from "react"
 import { PostDetail } from './PostDetail'
 import { TEXT } from '../constants/text.constants'
 import { usePosts } from "../hooks/usePost"
+import { InputList } from "./InputList"
 
 export const Dashboard = () => {
     const { posts, isLoading, error } = usePosts()
@@ -25,6 +26,7 @@ export const Dashboard = () => {
 
     return (
         <React.Fragment>
+            <InputList />
             <PostList items={posts} onItemClick={onSelect} />
             <PostDetail />
         </React.Fragment>

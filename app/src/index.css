@@ -19,7 +19,6 @@ body {
   min-height: 100vh;
 }
 
-/* Rimuoviamo i margini di default per una gestione più precisa con Tailwind */
 h1,
 h2,
 h3,
@@ -30,7 +29,6 @@ p {
   margin: 0;
 }
 
-/* Semplifichiamo gli stili dei bottoni di base per non sovrascrivere quelli di ConfigPanel */
 button {
   font-family: inherit;
   cursor: pointer;

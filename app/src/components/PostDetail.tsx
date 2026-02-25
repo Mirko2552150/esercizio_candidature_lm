@@ -1,10 +1,13 @@
 import { TEXT } from '../constants/text.constants'
 import { usePostDetail } from '../hooks/usePostDetail'
 import { useAppStore } from '../store/useAppStore'
+import { Avatar } from './Avatar'
+import { initialsName } from '../utils/user.utils'
 
 export const PostDetail = () => {
     const { post, user, isOpen, close } = usePostDetail()
     const color = useAppStore(s => s.themeConfig.fontColor)
+    const formatterName = initialsName(user?.name || "")
 
     if (!isOpen || !post) return null
 
@@ -15,7 +18,7 @@ export const PostDetail = () => {
                     <div className="flex justify-between items-start mb-6">
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-500">
-                                {user?.name.charAt(0)}
+                                <Avatar initials={formatterName} />
                             </div>
                             <div>
                                 <p className="font-bold text-gray-900">{user?.name}</p>
@@ -36,7 +39,7 @@ export const PostDetail = () => {
 
                     <div className="border-t border-gray-100 pt-6">
                         <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">{TEXT.AUTHOR_CONTACTS}</p>
-                        <p className="text-blue-600 font-semibold">{user?.email}</p>
+                        <p className="text-blue-600 font-semibold">{(user?.email || "").toLowerCase()}</p>
                     </div>
                 </div>
             </div>

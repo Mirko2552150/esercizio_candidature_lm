@@ -20,6 +20,8 @@ interface AppStoreState {
     fetchInitialData: () => Promise<void>
     setSelectedPost: (id: number | null) => void
     updateTheme: (newConfig: Partial<ThemeConfiguration>) => void
+    searchParams: string,
+    setSearchParams: (params: string) => void
 }
 
 export const useAppStore = create<AppStoreState>((set) => ({
@@ -32,13 +34,10 @@ export const useAppStore = create<AppStoreState>((set) => ({
         layout: LAYOUT_MODES.LIST,
         fontColor: "#000000",
     },
-
     setSelectedPost: (id) => set({ selectedPostId: id }),
-
     updateTheme: (newConfig) => set((state) => ({
         themeConfig: { ...state.themeConfig, ...newConfig }
     })),
-
     fetchInitialData: async () => {
         set({ isLoading: true, error: null });
 
@@ -67,5 +66,8 @@ export const useAppStore = create<AppStoreState>((set) => ({
                 isLoading: false
             })
         }
-    }
+    },
+    searchParams: "",
+    setSearchParams: (params) => set({ searchParams: params })
 }));
+

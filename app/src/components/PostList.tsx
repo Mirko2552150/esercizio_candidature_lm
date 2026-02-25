@@ -25,7 +25,7 @@ export const PostList = ({ items, onItemClick }: PostListProps) => {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
-            transition: { staggerChildren: 0.1 }
+            transition: { staggerChildren: 0.05 }
         }
     }
 
@@ -45,7 +45,6 @@ export const PostList = ({ items, onItemClick }: PostListProps) => {
     return (
         <motion.div
             variants={containerVariants}
-            initial="hidden"
             animate="visible"
             layout
             className={isGrid ? "grid grid-cols-1 md:grid-cols-2 gap-4" : "flex flex-col gap-2"}
